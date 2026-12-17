@@ -8,6 +8,7 @@
     />
     <title>Sorteio Cartão Premiado • Cartão Nossa Família</title>
 
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,30 +16,27 @@
       rel="stylesheet"
     />
 
-    <!-- Aproveita variáveis globais caso existam no site principal -->
-    <link rel="stylesheet" href="../style.css" />
-    <!-- Visual moderno isolado da página de sorteio -->
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="cnf-sorteio-body">
-    <!-- Luzes de fundo sutis para profundidade moderna -->
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <!-- CABEÇALHO FIXO INSTITUCIONAL -->
+    <!-- TOPO FIXO -->
     <header class="cnf-topbar">
       <div class="cnf-topbar-inner">
         <div class="cnf-brand">
           <img
+            id="imgLogoCartao"
             src="../assets/images/logo.png"
             alt="Cartão Nossa Família"
             class="cnf-logo"
-            onerror="
-              this.style.display = 'none';
-              this.nextElementSibling.style.display = 'inline-flex';
-            "
           />
-          <span class="cnf-logo-fallback" style="display: none">
+          <span
+            id="logoFallback"
+            class="cnf-logo-fallback"
+            style="display: none"
+          >
             <span class="cnf-logo-dot"></span>
             Cartão Nossa Família
           </span>
@@ -55,15 +53,11 @@
       <!-- BANNER 16:9 FINO NO TOPO -->
       <section class="cnf-banner-frame">
         <div class="cnf-banner-16x9">
-          <!-- Salve sua arte em resultados/banner-natal.png -->
           <img
-            src="../assets/images/banner-natal-3.jpg"
+            id="imgBannerNatal"
+            src="../assets/images/banner-natal-1.jpg"
             alt="Cartão Premiado - Especial de Natal"
             class="cnf-banner-img"
-            onerror="
-              this.style.display = 'none';
-              document.getElementById('bannerFallback').style.display = 'flex';
-            "
           />
           <div
             class="cnf-banner-fallback"
@@ -79,22 +73,23 @@
         </div>
       </section>
 
-      <!-- CARD PRINCIPAL DO MOTOR DE SORTEIO -->
+      <!-- CARD PRINCIPAL DO MOTOR -->
       <section class="cnf-stage-card" id="palcoSorteio">
-        <!-- CABEÇALHO DO CARD COM TAG DO SELO PNG -->
+        <!-- TÍTULO + TAG DO SELO PNG -->
         <div class="cnf-hero-header">
           <div class="cnf-seal-box">
-            <!-- TAG DO SELO PNG: coloque selo-cartao-premiado.png na pasta resultados -->
+            <!-- TAG DO SELO EM PNG -->
             <img
-              src="selo-cartao-premiado.png"
+              id="imgSeloPremiado"
+              src="../assets/images/selo-premiado.png"
               alt="Selo Cartão Premiado"
               class="cnf-seal-img"
-              onerror="
-                this.style.display = 'none';
-                this.nextElementSibling.style.display = 'flex';
-              "
             />
-            <div class="cnf-seal-fallback" style="display: none">
+            <div
+              id="seloFallback"
+              class="cnf-seal-fallback"
+              style="display: none"
+            >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -114,16 +109,21 @@
           </div>
         </div>
 
-        <!-- ====================================================
-           TELA 1: ESPELHO DE ASSOCIADOS + BOTÃO DE SORTEIO
-           ==================================================== -->
+        <!-- AVISO DISCRETO TEMPORÁRIO (SÓ APARECE SE HOUVER ALERTA DE LEITURA) -->
+        <div id="avisoSistema" class="cnf-toast cnf-hidden" role="status"></div>
+
+        <!-- TELA 1: PAINEL INICIAL + ESPELHO DE 5 NOMES -->
         <div id="viewPronto" class="cnf-view">
-          <!-- BARRA CLICÁVEL DIRETA NA TELA (SEM TEXTO TÉCNICO DE ARQUIVO) -->
-          <label
-            for="inputBaseAssociados"
-            class="cnf-status-bar"
-            title="Associados Ativos CBNF"
-          >
+          <!-- ÁREA CLICÁVEL DIRETA NA TELA (SEM TEXTO TÉCNICO DE ARQUIVO) -->
+          <div class="cnf-status-bar" title="Associados Ativos CBNF">
+            <input
+              type="file"
+              id="inputBaseAssociados"
+              class="cnf-file-overlay"
+              accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain,application/vnd.ms-excel,application/csv"
+              aria-label="Associados Ativos CBNF"
+            />
+
             <div class="cnf-status-left">
               <div class="cnf-shield-icon">
                 <svg
@@ -146,16 +146,10 @@
               </div>
             </div>
 
-            <div class="cnf-count-badge" id="badgeTotal">Sincronizado</div>
-          </label>
-          <input
-            type="file"
-            id="inputBaseAssociados"
-            accept=".csv,.txt"
-            hidden
-          />
+            <div class="cnf-count-badge" id="badgeTotal">Aguardando</div>
+          </div>
 
-          <!-- JANELA ESPELHO: 5 NOMES REAIS COM BLUR NO SOBRENOME -->
+          <!-- JANELA ESPELHO DOS 5 NOMES (1º NOME VISÍVEL + SOBRENOME COM BLUR) -->
           <div class="cnf-mirror-window">
             <div class="cnf-mirror-top">
               <span>Amostra verificada em tempo real</span>
@@ -164,6 +158,7 @@
                 class="cnf-refresh-sample"
                 id="btnGirarEspelho"
                 title="Atualizar amostra"
+                style="display: none"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -186,7 +181,9 @@
             </div>
 
             <div class="cnf-mirror-list" id="listaEspelho">
-              <!-- Preenchido automaticamente pelo script.js -->
+              <div class="cnf-empty-mirror">
+                Associados Ativos CBNF prontos para validação oficial.
+              </div>
             </div>
           </div>
 
@@ -213,9 +210,7 @@
           </button>
         </div>
 
-        <!-- ====================================================
-           TELA 2: CONTAGEM REGRESSIVA DE 5 SEGUNDOS
-           ==================================================== -->
+        <!-- TELA 2: CONTAGEM DE 5 SEGUNDOS -->
         <div id="viewContagem" class="cnf-view cnf-hidden">
           <div class="cnf-countdown-wrap">
             <p class="cnf-countdown-top">
@@ -242,9 +237,7 @@
           </div>
         </div>
 
-        <!-- ====================================================
-           TELA 3: REVELAÇÃO DO VENCEDOR + PARABÉNS
-           ==================================================== -->
+        <!-- TELA 3: REVELAÇÃO DO VENCEDOR -->
         <div id="viewVencedor" class="cnf-view cnf-hidden">
           <div class="cnf-winner-card">
             <div class="cnf-trophy-circle">
@@ -293,7 +286,26 @@
       <p>Cartão Nossa Família • Sorteio Oficial Associados Ativos CBNF</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <!-- Carrega o motor principal primeiro, sem depender de CDN externo -->
     <script src="script.js"></script>
+    <!-- Bibliotecas auxiliares opcionais (confete extra e suporte a .xlsx) -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+    ></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        if (!window.__CBNF_MOTOR_CARREGADO__) {
+          var el = document.getElementById("textoSubStatus");
+          if (el)
+            el.textContent =
+              "Verifique se o arquivo script.js está salvo dentro da pasta resultados.";
+        }
+      });
+    </script>
   </body>
 </html>

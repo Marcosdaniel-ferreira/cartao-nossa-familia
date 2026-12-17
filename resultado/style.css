@@ -1,15 +1,15 @@
 /* =========================================================
-   VARIÁVEIS DE IDENTIDADE VISUAL (CARTÃO NOSSA FAMÍLIA)
+   IDENTIDADE VISUAL ISOLADA - CARTÃO NOSSA FAMÍLIA
    ========================================================= */
 .cnf-sorteio-body {
-  --cnf-primary: var(--primary-color, #0a7b56);
-  --cnf-primary-dark: var(--primary-dark, #06543a);
+  --cnf-primary: #0a7b56;
+  --cnf-primary-dark: #06543a;
   --cnf-primary-soft: rgba(10, 123, 86, 0.1);
   --cnf-christmas: #c81e1e;
   --cnf-gold: #d97706;
   --cnf-gold-light: #fef3c7;
   --cnf-bg: #f1f5f4;
-  --cnf-surface: rgba(255, 255, 255, 0.94);
+  --cnf-surface: rgba(255, 255, 255, 0.95);
   --cnf-text: #0f172a;
   --cnf-muted: #64748b;
   --cnf-border: rgba(15, 23, 42, 0.08);
@@ -36,7 +36,6 @@ body.cnf-sorteio-body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Luzes decorativas de fundo */
 .bg-glow {
   position: fixed;
   border-radius: 50%;
@@ -61,12 +60,12 @@ body.cnf-sorteio-body {
   right: -90px;
 }
 
-/* TOPBAR FIXA */
+/* TOPO FIXO */
 .cnf-topbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--cnf-border);
@@ -125,11 +124,10 @@ body.cnf-sorteio-body {
   height: 7px;
   border-radius: 50%;
   background: var(--cnf-christmas);
-  box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.6);
   animation: pulseLive 1.8s infinite;
 }
 
-/* CONTAINER PRINCIPAL */
+/* CONTAINER CENTRAL */
 .cnf-main {
   position: relative;
   z-index: 1;
@@ -143,7 +141,7 @@ body.cnf-sorteio-body {
   gap: 16px;
 }
 
-/* BANNER 16:9 FINO NO TOPO */
+/* BANNER 16:9 FINO */
 .cnf-banner-frame {
   width: 100%;
 }
@@ -151,7 +149,7 @@ body.cnf-sorteio-body {
 .cnf-banner-16x9 {
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 190px;
+  max-height: 195px;
   border-radius: 20px;
   overflow: hidden;
   position: relative;
@@ -219,7 +217,7 @@ body.cnf-sorteio-body {
   opacity: 0.92;
 }
 
-/* PALCO PRINCIPAL (GLASS CARD PREMIUM) */
+/* CARD PRINCIPAL */
 .cnf-stage-card {
   background: var(--cnf-surface);
   backdrop-filter: blur(18px);
@@ -232,7 +230,6 @@ body.cnf-sorteio-body {
   padding: 22px 20px;
 }
 
-/* CABEÇALHO COM SELO PNG */
 .cnf-hero-header {
   display: flex;
   align-items: center;
@@ -250,6 +247,7 @@ body.cnf-sorteio-body {
   width: 62px;
   height: 62px;
   object-fit: contain;
+  display: block;
   filter: drop-shadow(0 6px 12px rgba(217, 119, 6, 0.22));
 }
 
@@ -288,8 +286,33 @@ body.cnf-sorteio-body {
   line-height: 1.2;
 }
 
-/* BARRA CLICÁVEL "ASSOCIADOS ATIVOS CBNF" */
+/* AVISO TEMPORÁRIO */
+.cnf-toast {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  text-align: center;
+  animation: fadeSlideIn 0.25s ease;
+}
+
+.cnf-toast.sucesso {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.cnf-toast.erro {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* BARRA CLICÁVEL "ASSOCIADOS ATIVOS CBNF" COM INPUT SOBREPOSTO DIRETO */
 .cnf-status-bar {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -297,7 +320,7 @@ body.cnf-sorteio-body {
   padding: 14px 16px;
   border-radius: 16px;
   background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-  border: 1px solid rgba(10, 123, 86, 0.22);
+  border: 1px solid rgba(10, 123, 86, 0.24);
   cursor: pointer;
   user-select: none;
   transition:
@@ -308,12 +331,24 @@ body.cnf-sorteio-body {
 }
 
 .cnf-status-bar:hover {
-  border-color: rgba(10, 123, 86, 0.45);
-  box-shadow: 0 8px 20px -8px rgba(10, 123, 86, 0.22);
+  border-color: rgba(10, 123, 86, 0.48);
+  box-shadow: 0 8px 20px -8px rgba(10, 123, 86, 0.24);
 }
 
 .cnf-status-bar:active {
   transform: scale(0.99);
+}
+
+/* Input invisível ocupando 100% da barra para funcionar em Safari/Mac/iPhone sem falhar */
+.cnf-file-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 0;
 }
 
 .cnf-status-left {
@@ -479,6 +514,7 @@ body.cnf-sorteio-body {
   font-weight: 600;
   color: #475569;
   filter: blur(5.8px);
+  -webkit-filter: blur(5.8px);
   user-select: none;
   pointer-events: none;
 }
@@ -501,7 +537,7 @@ body.cnf-sorteio-body {
   font-weight: 500;
 }
 
-/* BOTÃO PRINCIPAL DE SORTEIO */
+/* BOTÃO DE SORTEIO */
 .cnf-btn-draw {
   position: relative;
   overflow: hidden;
@@ -572,7 +608,7 @@ body.cnf-sorteio-body {
   display: none;
 }
 
-/* TELA 2: CONTAGEM REGRESSIVA COM ANEL SVG */
+/* CONTAGEM DE 5 SEGUNDOS */
 .cnf-countdown-wrap {
   padding: 24px 10px 18px;
   display: flex;
@@ -617,7 +653,6 @@ body.cnf-sorteio-body {
   stroke-linecap: round;
   stroke-dasharray: 377;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s linear;
 }
 
 .cnf-ring-number {
@@ -640,7 +675,7 @@ body.cnf-sorteio-body {
   max-width: 100%;
 }
 
-/* TELA 3: REVELAÇÃO DO GANHADOR */
+/* TELA DO GANHADOR */
 .cnf-winner-card {
   background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%);
   border: 1.5px solid rgba(217, 119, 6, 0.32);
@@ -733,17 +768,8 @@ body.cnf-sorteio-body {
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
 }
 
-.cnf-btn-reset:hover {
-  background: #f8fafc;
-  color: var(--cnf-text);
-}
-
-/* RODAPÉ */
 .cnf-footer {
   position: relative;
   z-index: 1;
@@ -758,7 +784,6 @@ body.cnf-sorteio-body {
   display: none !important;
 }
 
-/* ANIMAÇÕES */
 @keyframes pulseLive {
   0% {
     box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.55);
@@ -813,7 +838,6 @@ body.cnf-sorteio-body {
   }
 }
 
-/* RESPONSIVIDADE MOBILE */
 @media (max-width: 480px) {
   .cnf-topbar-inner {
     height: 56px;
@@ -827,7 +851,7 @@ body.cnf-sorteio-body {
     gap: 12px;
   }
   .cnf-banner-16x9 {
-    max-height: none; /* Preserva o 16:9 inteiro na tela do celular */
+    max-height: none;
     border-radius: 16px;
   }
   .cnf-stage-card {
