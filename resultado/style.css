@@ -1,5 +1,5 @@
 /* =========================================================
-   IDENTIDADE VISUAL ISOLADA - CARTÃO NOSSA FAMÍLIA
+   IDENTIDADE VISUAL ISOLADA - CARTÃO NOSSA FAMÍLIA (V4)
    ========================================================= */
 .cnf-sorteio-body {
   --cnf-primary: #0a7b56;
@@ -309,7 +309,7 @@ body.cnf-sorteio-body {
   border: 1px solid #fecaca;
 }
 
-/* BARRA CLICÁVEL "ASSOCIADOS ATIVOS CBNF" COM INPUT SOBREPOSTO DIRETO */
+/* BARRA CLICÁVEL "ASSOCIADOS ATIVOS CBNF" */
 .cnf-status-bar {
   position: relative;
   overflow: hidden;
@@ -339,7 +339,6 @@ body.cnf-sorteio-body {
   transform: scale(0.99);
 }
 
-/* Input invisível ocupando 100% da barra para funcionar em Safari/Mac/iPhone sem falhar */
 .cnf-file-overlay {
   position: absolute;
   inset: 0;
@@ -348,7 +347,6 @@ body.cnf-sorteio-body {
   opacity: 0;
   cursor: pointer;
   z-index: 10;
-  font-size: 0;
 }
 
 .cnf-status-left {

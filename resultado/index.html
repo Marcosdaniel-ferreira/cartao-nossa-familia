@@ -8,7 +8,6 @@
     />
     <title>Sorteio Cartão Premiado • Cartão Nossa Família</title>
 
-    <link rel="icon" href="../assets/images/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,7 +15,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css" />
+    <!-- Carrega o CSS funcionando com ou sem barra final na URL e limpa o cache -->
+    <link rel="stylesheet" href="./style.css?v=1812" />
+    <link rel="stylesheet" href="/resultados/style.css?v=1812" />
   </head>
   <body class="cnf-sorteio-body">
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
@@ -28,7 +29,7 @@
         <div class="cnf-brand">
           <img
             id="imgLogoCartao"
-            src="../assets/images/logo.png"
+            src="/assets/images/logo.png"
             alt="Cartão Nossa Família"
             class="cnf-logo"
           />
@@ -55,7 +56,7 @@
         <div class="cnf-banner-16x9">
           <img
             id="imgBannerNatal"
-            src="../assets/images/banner-natal-1.jpg"
+            src="/assets/images/banner-natal-1.jpg"
             alt="Cartão Premiado - Especial de Natal"
             class="cnf-banner-img"
           />
@@ -81,7 +82,7 @@
             <!-- TAG DO SELO EM PNG -->
             <img
               id="imgSeloPremiado"
-              src="../assets/images/selo-premiado.png"
+              src="/resultados/selo-cartao-premiado.png"
               alt="Selo Cartão Premiado"
               class="cnf-seal-img"
             />
@@ -109,18 +110,22 @@
           </div>
         </div>
 
-        <!-- AVISO DISCRETO TEMPORÁRIO (SÓ APARECE SE HOUVER ALERTA DE LEITURA) -->
+        <!-- AVISO DE CONFIRMAÇÃO -->
         <div id="avisoSistema" class="cnf-toast cnf-hidden" role="status"></div>
 
         <!-- TELA 1: PAINEL INICIAL + ESPELHO DE 5 NOMES -->
         <div id="viewPronto" class="cnf-view">
-          <!-- ÁREA CLICÁVEL DIRETA NA TELA (SEM TEXTO TÉCNICO DE ARQUIVO) -->
-          <div class="cnf-status-bar" title="Associados Ativos CBNF">
+          <!-- BARRA CLICÁVEL "ASSOCIADOS ATIVOS CBNF" -->
+          <div
+            class="cnf-status-bar"
+            id="barraAssociadosClick"
+            title="Associados Ativos CBNF"
+          >
             <input
               type="file"
               id="inputBaseAssociados"
               class="cnf-file-overlay"
-              accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain,application/vnd.ms-excel,application/csv"
+              accept=".csv,.txt,text/csv,text/plain,application/vnd.ms-excel"
               aria-label="Associados Ativos CBNF"
             />
 
@@ -149,7 +154,7 @@
             <div class="cnf-count-badge" id="badgeTotal">Aguardando</div>
           </div>
 
-          <!-- JANELA ESPELHO DOS 5 NOMES (1º NOME VISÍVEL + SOBRENOME COM BLUR) -->
+          <!-- JANELA ESPELHO DOS 5 NOMES (1º NOME NÍTIDO + SOBRENOME COM BLUR) -->
           <div class="cnf-mirror-window">
             <div class="cnf-mirror-top">
               <span>Amostra verificada em tempo real</span>
@@ -210,7 +215,7 @@
           </button>
         </div>
 
-        <!-- TELA 2: CONTAGEM DE 5 SEGUNDOS -->
+        <!-- TELA 2: CONTAGEM REGRESSIVA DE 5 SEGUNDOS -->
         <div id="viewContagem" class="cnf-view cnf-hidden">
           <div class="cnf-countdown-wrap">
             <p class="cnf-countdown-top">
@@ -286,26 +291,18 @@
       <p>Cartão Nossa Família • Sorteio Oficial Associados Ativos CBNF</p>
     </footer>
 
-    <!-- Carrega o motor principal primeiro, sem depender de CDN externo -->
-    <script src="script.js"></script>
-    <!-- Bibliotecas auxiliares opcionais (confete extra e suporte a .xlsx) -->
+    <!-- Carrega o script principal com quebra de cache (funciona com ou sem barra final na URL) -->
+    <script src="./script.js?v=1812"></script>
+    <script>
+      if (!window.__CBNF_MOTOR_V4__) {
+        var s = document.createElement("script");
+        s.src = "/resultados/script.js?v=1812";
+        document.body.appendChild(s);
+      }
+    </script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
     ></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
-    ></script>
-    <script>
-      window.addEventListener("DOMContentLoaded", function () {
-        if (!window.__CBNF_MOTOR_CARREGADO__) {
-          var el = document.getElementById("textoSubStatus");
-          if (el)
-            el.textContent =
-              "Verifique se o arquivo script.js está salvo dentro da pasta resultados.";
-        }
-      });
-    </script>
   </body>
 </html>
