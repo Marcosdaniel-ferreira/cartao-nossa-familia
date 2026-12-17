@@ -211,12 +211,7 @@
       listaAssociados = validos;
       salvarMemoriaLocal(listaAssociados);
       atualizarInterface();
-      exibirAviso(
-        "✓ Base sincronizada: " +
-          validos.length.toLocaleString("pt-BR") +
-          " associados ativos",
-        "sucesso",
-      );
+      exibirAviso("✓ Base oficial sincronizada com sucesso", "sucesso");
     }
 
     function atualizarInterface() {
@@ -231,8 +226,7 @@
       }
 
       textoSubStatus.textContent = "Participantes verificados e habilitados";
-      badgeTotal.textContent =
-        listaAssociados.length.toLocaleString("pt-BR") + " ativos";
+      badgeTotal.textContent = "Sincronizado";
       btnGirarEspelho.style.display = "inline-flex";
       btnIniciarSorteio.disabled = false;
 
